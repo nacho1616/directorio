@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar {{ negocio.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Editar Negocio: {{ negocio.nombre }}</h1>
+    
+    <form method="POST">
+        
+        <label for="nombre_negocio">Nombre del Negocio:</label><br>
+        <input type="text" id="nombre_negocio" name="nombre_negocio" 
+               value="{{ negocio.nombre }}" required><br><br>
+
+        <label for="descripcion">Descripción:</label><br>
+        <textarea id="descripcion" name="descripcion" required>{{ negocio.descripcion }}</textarea><br><br>
+        
+        <label for="telefono">Teléfono:</label><br>
+        <input type="text" id="telefono" name="telefono" 
+               value="{{ negocio.telefono }}"><br><br>
+
+        <label for="direccion">Dirección:</label><br>
+        <input type="text" id="direccion" name="direccion" 
+               value="{{ negocio.direccion }}"><br><br>
+
+        <label for="id_categoria">Categoría:</label><br>
+        <select id="id_categoria" name="id_categoria" required>
+            <option value="">-- Seleccione una Categoría --</option>
+            {% for cat in categorias %}
+                <option value="{{ cat._id }}" 
+                    {% if cat._id|string == negocio.id_categoria %} selected {% endif %}>
+                    {{ cat.nombre_cat }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+
+        <input type="submit" value="Guardar Cambios">
+    </form>
+    
+    <p><a href="{{ url_for('ver_negocio', negocio_id=negocio._id) }}">Cancelar y Volver</a></p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Categoría</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Editar Categoría: {{ categoria.nombre_cat }}</h1>
+    
+    <form method="POST">
+        <label for="nombre_cat">Nuevo Nombre de la Categoría:</label><br>
+        <input type="text" id="nombre_cat" name="nombre_cat" 
+               value="{{ categoria.nombre_cat }}" required><br><br>
+
+        <input type="submit" value="Guardar Cambios">
+    </form>
+    
+    <p><a href="{{ url_for('gestionar_categorias') }}">Cancelar y Volver</a></p>
+</body>
+</html>

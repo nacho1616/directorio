@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Valorar {{ negocio.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Calificar Negocio: {{ negocio.nombre }}</h1>
+    
+    <form method="POST">
+        <label for="estrellas">Estrellas:</label><br>
+        <select id="estrellas" name="estrellas" required>
+            <option value="5">5 estrellas (Excelente)</option>
+            <option value="4">4 estrellas (Muy Bueno)</option>
+            <option value="3">3 estrellas (Bueno)</option>
+            <option value="2">2 estrellas (Regular)</option>
+            <option value="1">1 estrella (Malo)</option>
+        </select><br><br>
+
+        <label for="comentario">Comentario:</label><br>
+        <textarea id="comentario" name="comentario" rows="4" cols="50" required></textarea><br><br>
+        
+        <input type="submit" value="Enviar Valoración">
+    </form>
+    
+    <p><a href="{{ url_for('ver_negocio', negocio_id=negocio._id) }}">Cancelar</a></p>
+</body>
+</html>

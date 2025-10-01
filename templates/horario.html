@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Horario de {{ negocio.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Gestionar Horario de: {{ negocio.nombre }}</h1>
+    
+    <form method="POST">
+        {% for dia in dias %}
+            <h2>{{ dia }}</h2>
+            
+            {% set dia_lower = dia.lower() %}
+            {% set horario_actual = horarios_actuales.get(dia, 'No especificado') %}
+            
+            {% set is_cerrado = (horario_actual == 'Cerrado') %}
+
+            <div>
+                <label>
+                    <input type="checkbox" name="{{ dia_lower }}_cerrado" 
+                           value="cerrado" {% if is_cerrado %} checked {% endif %}>
+                    Cerrado Todo el Día
+                </label>
+            </div>
+            
+            <label for="{{ dia_lower }}_apertura">Apertura:</label>
+            <input type="time" id="{{ dia_lower }}_apertura" name="{{ dia_lower }}_apertura" 
+                   value="{{ horario_actual.split(' - ')[0] if ' - ' in horario_actual else '' }}" 
+                   {% if is_cerrado %} disabled {% endif %}><br>
+
+            <label for="{{ dia_lower }}_cierre">Cierre:</label>
+            <input type="time" id="{{ dia_lower }}_cierre" name="{{ dia_lower }}_cierre" 
+                   value="{{ horario_actual.split(' - ')[1] if ' - ' in horario_actual else '' }}" 
+                   {% if is_cerrado %} disabled {% endif %}><br>
+
+            <p style="font-size: small; color: gray;">Actual: {{ horario_actual }}</p>
+            <hr>
+        {% endfor %}
+        
+        <input type="submit" value="Guardar Horarios">
+    </form>
+    
+    <p><a href="{{ url_for('ver_negocio', negocio_id=negocio._id) }}">Cancelar</a></p>
+
+    <script>
+        // Pequeño script para deshabilitar las horas si se marca "Cerrado"
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const dia = this.name.split('_')[0];
+                const apertura = document.getElementById(dia + '_apertura');
+                const cierre = document.getElementById(dia + '_cierre');
+                
+                apertura.disabled = this.checked;
+                cierre.disabled = this.checked;
+                
+                if (this.checked) {
+                    apertura.value = '';
+                    cierre.value = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

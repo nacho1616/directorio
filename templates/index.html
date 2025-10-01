@@ -1,0 +1,97 @@
+<hr>
+    
+    <h2>Negocios Registrados ({{ negocios|length }} encontrados)</h2>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Directorio de Negocios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    
+    <div id="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    
+
+    <h1>¡Bienvenido a nuestro Directorio!</h1>
+    
+    <p>
+        <a href="{{ url_for('agregar_negocio') }}">Agregar Nuevo Negocio</a> 
+        | 
+        <a href="{{ url_for('gestionar_categorias') }}">Gestionar Categorías</a>
+        
+        {% if session.get("user_id") %}
+            | <strong>Bienvenido/a!</strong> 
+            | <a href="{{ url_for('logout') }}">Cerrar Sesión</a>
+        {% else %}
+            | <a href="{{ url_for('login') }}">Iniciar Sesión</a>
+            | <a href="{{ url_for('registro') }}">Registrarse</a>
+        {% endif %}
+    </p>
+
+    <hr>
+    
+    <h2>Buscar y Filtrar</h2>
+    <form method="GET">
+        <label for="busqueda">Buscar Negocio:</label>
+        <input type="text" id="busqueda" name="busqueda" placeholder="Ej: Café, Tienda..." 
+               value="{{ busqueda_actual }}">
+        
+        <label for="categoria" style="margin-left: 20px;">Filtrar por Categoría:</label>
+        <select id="categoria" name="categoria">
+            <option value="todos">Todas las Categorías</option>
+            
+            {% for cat in categorias %}
+                <option value="{{ cat._id }}" 
+                    {% if categoria_actual == cat._id|string %} selected {% endif %}>
+                    {{ cat.nombre_cat }}
+                </option>
+            {% endfor %}
+        </select>
+        
+        <input type="submit" value="Aplicar Filtros" style="margin-left: 10px;">
+        
+        {% if busqueda_actual or categoria_actual != 'todos' %}
+            <a href="{{ url_for('lista_negocios') }}" style="margin-left: 10px;">Limpiar Filtros</a>
+        {% endif %}
+    </form>
+    
+    <hr>
+    
+    <h2>Negocios Registrados ({{ negocios|length }} encontrados)</h2>
+    
+    {% for negocio in negocios %}
+        <div>
+            <h2>
+                <a href="{{ url_for('ver_negocio', negocio_id=negocio._id) }}">
+                    {{ negocio.nombre }}
+                </a>
+            </h2>
+            
+            <p><strong>Descripción:</strong> {{ negocio.descripcion }}</p>
+            <p><strong>Teléfono:</strong> {{ negocio.telefono }}</p>
+            <p><strong>Dirección:</strong> {{ negocio.direccion }}</p>
+            
+            {% if negocio.nombre_categoria %}
+                <p><strong>Categoría:</strong> {{ negocio.nombre_categoria }}</p>
+            {% endif %}
+            
+            <hr>
+        </div>
+    {% else %}
+        <p>No hay negocios registrados aún.</p>
+    {% endfor %}
+
+</body>
+</html>
